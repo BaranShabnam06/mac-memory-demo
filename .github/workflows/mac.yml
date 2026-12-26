@@ -1,0 +1,16 @@
+name: mac-memory
+on: workflow_dispatch
+jobs:
+  demo:
+    runs-on: macos-latest
+    steps:
+      - name: Page size
+        run: sysctl hw.pagesize
+      - name: VM statistics
+        run: vm_stat
+      - name: Address space
+        run: sudo vmmap $$
+      - name: Swap usage
+        run: sysctl vm.swapusage
+      - name: Memory pressure
+        run: memory_pressure
